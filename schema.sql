@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS student_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE student_management;
+CREATE TABLE IF NOT EXISTS departments (department_id INT AUTO_INCREMENT PRIMARY KEY, department_name VARCHAR(100) NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS students (student_id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, email VARCHAR(190) NOT NULL UNIQUE, department_id INT NOT NULL, CONSTRAINT fk_student_department FOREIGN KEY (department_id) REFERENCES departments(department_id) ON DELETE RESTRICT);
+CREATE TABLE IF NOT EXISTS courses (course_id INT AUTO_INCREMENT PRIMARY KEY, course_code VARCHAR(20) NOT NULL UNIQUE, title VARCHAR(120) NOT NULL, credits INT NOT NULL, CONSTRAINT chk_credits CHECK (credits BETWEEN 1 AND 6));
+CREATE TABLE IF NOT EXISTS enrollments (enrollment_id INT AUTO_INCREMENT PRIMARY KEY, student_id INT NOT NULL, course_id INT NOT NULL, semester VARCHAR(30) NOT NULL, CONSTRAINT uq_enrollment UNIQUE (student_id,course_id,semester), CONSTRAINT fk_enroll_student FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE RESTRICT, CONSTRAINT fk_enroll_course FOREIGN KEY (course_id) REFERENCES courses(course_id) ON DELETE RESTRICT);
+INSERT IGNORE INTO departments(department_id,department_name) VALUES (1,'Computer Science'),(2,'Business'),(3,'Mathematics');
+INSERT IGNORE INTO students(student_id,name,email,department_id) VALUES (1,'Jordan Lee','jordan@example.edu',1),(2,'Taylor Smith','taylor@example.edu',2),(3,'Alex Morgan','alex@example.edu',1);
+INSERT IGNORE INTO courses(course_id,course_code,title,credits) VALUES (1,'CSCI3400','Data Structures',3),(2,'CSCI3100','Database Systems',3),(3,'MATH2200','Statistics',3);
+INSERT IGNORE INTO enrollments(enrollment_id,student_id,course_id,semester) VALUES (1,1,1,'Fall 2026'),(2,2,3,'Fall 2026'),(3,3,2,'Fall 2026');

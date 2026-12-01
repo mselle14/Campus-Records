@@ -1,0 +1,7 @@
+<?php require __DIR__ . '/config.php'; ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Management System</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><aside><div class="brand">🎓 CampusRecords</div><p class="muted">Database Systems Project</p><nav id="nav"></nav><div class="aside-bottom">PHP · MySQL · XAMPP</div></aside>
+<main><header><div><div class="eyebrow">ADMIN DASHBOARD</div><h1 id="heading">Students</h1><p id="subtitle">Manage university records in one place.</p></div><button id="newBtn">+ Add record</button></header>
+<section id="stats" class="stats"></section><section class="panel"><div class="panel-top"><h2 id="tableTitle">Records</h2><input id="search" placeholder="Search records..." aria-label="Search records"></div><div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><p id="empty" class="empty" hidden>No records found.</p></section><p class="footer">Student Management System · Intro to Database Systems</p></main>
+<dialog id="editor"><form id="recordForm"><div class="modal-head"><h2 id="formTitle">Add record</h2><button type="button" id="closeBtn" class="icon-btn">✕</button></div><div id="fields"></div><p id="formError" class="error" role="alert"></p><div class="actions"><button type="button" id="cancelBtn" class="secondary">Cancel</button><button type="submit" id="saveBtn">Save record</button></div></form></dialog>
+<script src="assets/app.js"></script></body></html>
