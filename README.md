@@ -1,62 +1,125 @@
-# Student Management System
 
-A PHP + MySQL web application for managing university students, departments, courses, and enrollments. Demonstrates relational design, foreign keys, prepared statements, and Create/Read/Update/Delete (CRUD) operations via JSON APIs.
+# CampusRecords - Student Management System
 
-## Requirements
-- XAMPP with Apache, MySQL and PHP 8+
-- Modern browser
+## Project Overview
+CampusRecords is a web-based student management system designed to manage university students, departments, courses, and enrollments through a relational database.
 
-## Re-create from scratch (Windows lab PC)
-1. Download the GitHub repository ZIP and extract the `student-management-system` folder.
-2. Copy the entire folder into `C:\xampp\htdocs\student-management-system` (if XAMPP is installed elsewhere, use its `htdocs` directory).
-3. Open XAMPP Control Panel and click **Start** for Apache and MySQL.
-4. Visit `http://localhost/phpmyadmin/` in your browser.
-5. Click **Import**, choose `database/schema.sql` from this project, then click **Go**. This creates the database, four tables, relationships and sample rows.
-6. Check `config.php`: default XAMPP credentials are username `root`, blank password. Adjust if your lab configuration differs.
-7. Visit `http://localhost/student-management-system/`.
-8. Click each tab, add a record, edit it, delete it, and refresh to confirm the changes persist.
+The interface uses an orange, black, and white color scheme inspired by Auburn University at Montgomery (AUM).
 
-## Tables and relationships
-- `departments(department_id PK, department_name UNIQUE)`
-- `students(student_id PK, name, email UNIQUE, department_id FK)`
-- `courses(course_id PK, course_code UNIQUE, title, credits)`
-- `enrollments(enrollment_id PK, student_id FK, course_id FK, semester, UNIQUE(student_id,course_id,semester))`
+## Technologies Used
+- HTML - Frontend structure
+- CSS - Interface design and styling
+- JavaScript - User interaction and API requests
+- PHP - Backend API development
+- MySQL/MariaDB - Relational database
+- XAMPP - Local development environment
+- Visual Studio Code - Code editor
 
-One department has many students. Students and courses have a many-to-many relationship through enrollments. Foreign keys protect referenced records from accidental deletion.
+No external framework was used.
 
-## API endpoints
-`api/records.php?table=students` (also accepts `departments`, `courses`, `enrollments`)
-- `GET`: retrieve all rows
-- `POST`: create a row (JSON body with required fields)
-- `PUT`: update a row (JSON body with required fields plus primary key)
-- `DELETE`: delete a row (JSON body containing primary key)
+## Features
+- Student management
+- Department management
+- Course management
+- Enrollment management
+- Search functionality
+- Dashboard displaying record counts
+- Create, Read, Update, and Delete (CRUD) operations
+- Foreign key constraints and data integrity
 
-Example POST using browser developer console:
-```js
-fetch('api/records.php?table=departments', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({department_name:'Physics'})}).then(r=>r.json()).then(console.log)
-```
+## Installation Instructions
 
-## Project structure
-- `index.php` — main interface
-- `assets/style.css` — responsive styling
-- `assets/app.js` — frontend rendering, form handling and fetch requests
-- `api/records.php` — CRUD JSON API using prepared statements
-- `config.php` — PDO database connection
-- `database/schema.sql` — database schema and sample data
-- `docs/` — report and presentation outlines
+1. Download and extract this GitHub repository.
+2. Rename the extracted folder to student-management-system.
+3. Copy the folder into C:\xampp\htdocs.
+4. Open the XAMPP Control Panel.
+5. Start Apache and MySQL.
+6. Open http://localhost/phpmyadmin in a browser.
+7. Import database/schema.sql.
+8. Select the student_management database.
+9. Import database/expanded_sample_data.sql.
+10. Verify the database credentials in config.php.
+11. Open http://localhost/student-management-system/ in a browser.
 
-## Testing checklist
-- [ ] All four pages load sample rows
-- [ ] Create, edit and delete a department
-- [ ] Create, edit and delete a student
-- [ ] Create, edit and delete a course
-- [ ] Create, edit and delete an enrollment
-- [ ] Search records
-- [ ] Duplicate email/code shows an error
-- [ ] Referenced department/course/student cannot be deleted until dependent rows are removed
+The default local XAMPP configuration uses the root username with a blank password.
 
-## Security and scope
-This is a local classroom demo, **not production-ready**: it has no authentication or authorization. Do not expose it publicly with real student information. The included records are fictional. Input is validated and SQL statements use PDO prepared statements. Never commit real passwords or student data.
+## Database Design
 
-## GitHub
-Create a repository, upload these files, and replace the placeholder URL in the report with your actual repository link.
+The database is named student_management and contains four relational tables.
+
+| Table | Primary Key | Foreign Keys |
+|---|---|---|
+| departments | department_id | None |
+| students | student_id | department_id |
+| courses | course_id | None |
+| enrollments | enrollment_id | student_id, course_id |
+
+### Relationships
+- One department can have many students.
+- One student can have many enrollments.
+- One course can have many enrollments.
+- Students and courses have a many-to-many relationship through the enrollments table.
+
+Foreign key constraints prevent referenced records from being deleted while dependent records exist.
+
+## Backend API
+
+The application uses a PHP API located at:
+
+api/records.php?table=students
+
+The API also supports departments, courses, and enrollments.
+
+| HTTP Method | Operation | SQL Command |
+|---|---|---|
+| GET | Read | SELECT |
+| POST | Create | INSERT |
+| PUT | Update | UPDATE |
+| DELETE | Delete | DELETE |
+
+PHP Data Objects (PDO) and prepared statements are used to communicate with the database.
+
+## Project Structure
+
+    student-management-system/
+        api/
+            records.php
+        assets/
+            app.js
+            style.css
+        database/
+            schema.sql
+            expanded_sample_data.sql
+        docs/
+        config.php
+        index.php
+        README.md
+        .gitignore
+
+## Testing
+
+The following functionality was tested successfully in the local XAMPP environment:
+
+- Creating, reading, updating, and deleting students
+- Creating, reading, updating, and deleting departments
+- Creating, reading, updating, and deleting courses
+- Creating, reading, updating, and deleting enrollments
+- Foreign key deletion restrictions
+
+## Security and Limitations
+
+This application was developed for educational purposes and is intended for local use. It does not include user authentication or authorization.
+
+Sample data is intended for demonstration purposes and does not represent official university records. Do not use real student information or production database credentials.
+
+## Development Resources
+
+Course materials and AI-assisted development resources were used during the development and customization of this project.
+
+## Author
+
+Marshon Sellers
+
+Auburn University at Montgomery
+
+CSCI 3703 - Database Systems
